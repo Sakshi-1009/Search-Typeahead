@@ -1,0 +1,133 @@
+.app {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 56px 24px 40px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app__header {
+  margin-bottom: 40px;
+}
+
+.app__eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--accent-dim);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.app__title {
+  font-family: var(--font-display);
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.05;
+}
+
+.app__title-dot {
+  color: var(--accent);
+}
+
+.app__subtitle {
+  font-size: 13px;
+  color: var(--ink-dim);
+  margin: 10px 0 0;
+}
+
+.app__grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 28px;
+  align-items: start;
+  flex: 1;
+}
+
+.app__main {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.app__mode-toggle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.app__mode-label {
+  font-size: 11px;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.app__mode-buttons {
+  display: flex;
+  border: 1px solid var(--line-bright);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.app__mode-btn {
+  background: var(--bg-panel);
+  color: var(--ink-dim);
+  border: none;
+  padding: 7px 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.app__mode-btn:not(:last-child) {
+  border-right: 1px solid var(--line-bright);
+}
+
+.app__mode-btn--active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.app__ring-section {
+  margin-top: 4px;
+}
+
+.app__section-label {
+  font-size: 11px;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+
+.app__sidebar {
+  position: sticky;
+  top: 24px;
+}
+
+.app__footer {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--ink-faint);
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .app__grid {
+    grid-template-columns: 1fr;
+  }
+  .app__sidebar {
+    position: static;
+  }
+  .app__title {
+    font-size: 32px;
+  }
+}

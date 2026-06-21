@@ -1,0 +1,105 @@
+version: "3.9"
+
+services:
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: typeahead-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: typeahead
+      POSTGRES_USER: typeahead_user
+      POSTGRES_PASSWORD: typeahead_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U typeahead_user -d typeahead"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Three independent Redis instances simulating a 3-node cache cluster.
+  # The backend's ConsistentHashRing decides which one owns each prefix key —
+  # these are NOT Redis Cluster nodes talking to each other; routing logic
+  # lives entirely in the application layer, which is what the assignment
+  # asks us to design and explain.
+  redis-node1:
+    image: redis:7-alpine
+    container_name: typeahead-redis-node1
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+
+  redis-node2:
+    image: redis:7-alpine
+    container_name: typeahead-redis-node2
+    restart: unless-stopped
+    ports:
+      - "6380:6379"
+    command: ["redis-server", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+
+  redis-node3:
+    image: redis:7-alpine
+    container_name: typeahead-redis-node3
+    restart: unless-stopped
+    ports:
+      - "6381:6379"
+    command: ["redis-server", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: typeahead-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis-node1:
+        condition: service_started
+      redis-node2:
+        condition: service_started
+      redis-node3:
+        condition: service_started
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: typeahead
+      DB_USER: typeahead_user
+      DB_PASSWORD: typeahead_pass
+    ports:
+      - "8080:8080"
+    volumes:
+      # Shared with the host so queries_seed.csv (produced by
+      # data-pipeline/process_dataset.py) is visible inside the container,
+      # and so the batch-write WAL file persists across container restarts.
+      - ./data:/app/data
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # Empty string = use same origin. Nginx (above) proxies /suggest,
+        # /search, /trending, /cache, /stats to the backend container.
+        # Do NOT set this to http://localhost:8080 — that resolves to the
+        # host machine inside the user's browser, which is correct for
+        # local dev but breaks when the frontend is served from Docker
+        # because the backend is only reachable by container name inside
+        # the Docker network, not from the user's browser as "localhost:8080".
+        # With an empty string, api.js falls back to '' (same origin),
+        # and Nginx proxies the API calls transparently.
+        VITE_API_BASE_URL: ""
+    container_name: typeahead-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  pgdata:

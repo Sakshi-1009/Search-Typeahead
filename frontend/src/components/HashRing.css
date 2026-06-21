@@ -1,0 +1,91 @@
+.hashring {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 20px;
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.hashring__svg {
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+}
+
+.hashring__track {
+  fill: none;
+  stroke: var(--line-bright);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+
+.hashring__node {
+  transition: r 200ms ease, opacity 200ms ease;
+}
+
+.hashring__pulse {
+  animation: hashring-pulse 1.6s ease-out infinite;
+  transform-origin: center;
+}
+
+@keyframes hashring-pulse {
+  0% { r: 11; opacity: 0.8; }
+  100% { r: 20; opacity: 0; }
+}
+
+.hashring__readout {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.hashring__row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.hashring__label {
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  width: 72px;
+  flex-shrink: 0;
+}
+
+.hashring__value {
+  color: var(--ink);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hashring__badge {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: 2px;
+  width: fit-content;
+}
+
+.hashring__badge--hit {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.hashring__badge--miss {
+  color: var(--warn);
+  background: var(--warn-soft);
+}
+
+.hashring__badge--pending {
+  color: var(--ink-dim);
+  background: var(--bg-panel-raised);
+}

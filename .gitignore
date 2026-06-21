@@ -1,0 +1,16 @@
+# Build artifacts
+backend/target/
+frontend/node_modules/
+frontend/dist/
+
+# Raw dataset (too large for repo; download instructions in README)
+data/user-ct-test-collection-02.txt
+
+# Runtime state
+data/batch-wal.log
+
+# OS / IDE
+.DS_Store
+.idea/
+*.iml
+.vscode/

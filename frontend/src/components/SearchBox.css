@@ -1,0 +1,139 @@
+.searchbox {
+  position: relative;
+  width: 100%;
+}
+
+.searchbox__inputrow {
+  display: flex;
+  align-items: stretch;
+  background: var(--bg-input);
+  border: 1px solid var(--line-bright);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 150ms ease;
+}
+
+.searchbox__inputrow:focus-within {
+  border-color: var(--accent-dim);
+}
+
+.searchbox__prompt {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  color: var(--accent);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.searchbox__input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  padding: 16px 8px;
+  min-width: 0;
+}
+
+.searchbox__input:focus {
+  outline: none;
+}
+
+.searchbox__input::placeholder {
+  color: var(--ink-faint);
+}
+
+.searchbox__button {
+  background: var(--accent);
+  color: #0c0f0e;
+  border: none;
+  padding: 0 24px;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.searchbox__button:hover {
+  background: #b3ff7c;
+}
+
+.searchbox__status {
+  margin-top: 8px;
+  font-size: 12px;
+  padding: 6px 2px;
+}
+
+.searchbox__status--loading {
+  color: var(--ink-dim);
+}
+
+.searchbox__status--error {
+  color: var(--warn);
+}
+
+.searchbox__status--ok {
+  color: var(--accent);
+}
+
+.searchbox__dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--bg-panel-raised);
+  border: 1px solid var(--line-bright);
+  border-radius: var(--radius);
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+  max-height: 360px;
+  overflow-y: auto;
+  z-index: 20;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+}
+
+.searchbox__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 10px 12px;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.searchbox__item--active {
+  background: var(--accent-soft);
+}
+
+.searchbox__item-query {
+  color: var(--ink);
+}
+
+.searchbox__item--active .searchbox__item-query {
+  color: var(--accent);
+}
+
+.searchbox__item-count {
+  color: var(--ink-faint);
+  font-size: 12px;
+}
+
+.searchbox__empty {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--bg-panel-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  color: var(--ink-faint);
+  font-size: 13px;
+  text-align: center;
+  z-index: 20;
+}
