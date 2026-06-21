@@ -331,3 +331,47 @@ typeahead/
 
 See [`PERFORMANCE.md`](./PERFORMANCE.md) for latency measurements, cache hit
 rate, and write-reduction evidence, including how to reproduce them.
+
+---
+
+## 12. Interface & Monitoring Reference
+
+The system includes a real-time web interface built with React that provides a visual dashboard for all core system behaviors:
+
+### 12.1 Real-Time System Metrics Panel
+The sidebar contains a live **System Metrics** panel that polls the backend (`/stats/cache` and `/stats/batch`) every 2 seconds to report:
+- **Cache Hit Rate (%)**: Live cache hits and misses tracking.
+- **Write Reduction (%)**: Percentage of database write savings achieved by pre-aggregating queries in the in-memory write buffer before flushing to PostgreSQL.
+- **Batch Database Writes**: Total queries processed, database writes performed, current buffer size, and total flushes count.
+
+### 12.2 Inline Suggestions Layout
+Suggestions are displayed inline in the document flow, shifting page elements dynamically:
+- As the user types, up to 10 prefix-matching suggestions are listed inline.
+- The **Cache Routing (Hash Ring)** panel remains positioned directly below the suggestions list, preventing overlap and ensuring full legibility.
+- Once a query is submitted or cleared, the suggestions hide, and the Cache Routing panel automatically slides back up underneath the search input field.
+
+### 12.3 Consistent Hashing Ring Visualizer
+A live interactive SVG hash ring tracks routing in real time:
+- Displays nodes (`NODE A`, `NODE B`, `NODE C`) at their respective positions on the 360-degree ring.
+- Draws a connecting vector pointing to the selected cache node for the current query prefix (length 1-3).
+- Reflects the cache routing result (`CACHE HIT` / `CACHE MISS` / `ROUTING...`).
+
+---
+
+### Reference Interface Screenshots
+
+#### 1. Suggestions List for Prefix 'm'
+Shows inline queries, counts, real-time cache hit rate (18.7%), and hash ring connection pointing to `NODE A` (Cache Hit):
+
+![Suggestions for 'm'](./images/suggestions_m.png)
+
+#### 2. Suggestions List for Prefix 'mys'
+Displays specific suggestions for prefix `mys`, with the hash ring successfully routing requests to `NODE A` (Cache Hit):
+
+![Suggestions for 'mys'](./images/suggestions_mys.png)
+
+#### 3. Search Submitted View
+Shows the page state after submitting the search for `myspace.com`. Suggestions are closed, the cache routing panel slides back up under the input field, and the batch flushes stats reflect database updates (16.7% write reduction):
+
+![Search Submitted](./images/search_submitted.png)
+
