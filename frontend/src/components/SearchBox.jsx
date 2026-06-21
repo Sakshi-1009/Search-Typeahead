@@ -43,8 +43,7 @@ export default function SearchBox({ recencyAware, onDebugUpdate, onSearchSubmitt
         // visualization (GET /cache/debug) for demo/teaching purposes. A
         // production client would not make this extra call - it exists so
         // cache routing/hit-miss state is observable in the UI in real time.
-        // return fetchCacheDebug(prefix.slice(0, 3), recencyAware)
-        return Promise.resolve(null)
+        return fetchCacheDebug(prefix.slice(0, 3), recencyAware)
       })
       .then((debug) => onDebugUpdate(debug, false))
       .catch((err) => {

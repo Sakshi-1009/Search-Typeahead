@@ -1,16 +1,16 @@
 .hashring {
   display: flex;
   align-items: center;
-  gap: 24px;
-  padding: 16px 20px;
+  gap: 32px;
+  padding: 24px 28px;
   background: var(--bg-panel);
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
 
 .hashring__svg {
-  width: 88px;
-  height: 88px;
+  width: 120px;
+  height: 120px;
   flex-shrink: 0;
 }
 
@@ -38,7 +38,7 @@
 .hashring__readout {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   min-width: 0;
   flex: 1;
 }
@@ -46,15 +46,15 @@
 .hashring__row {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  font-size: 12px;
+  gap: 12px;
+  font-size: 14px;
 }
 
 .hashring__label {
   color: var(--ink-faint);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  width: 72px;
+  width: 88px;
   flex-shrink: 0;
 }
 
@@ -67,10 +67,10 @@
 }
 
 .hashring__badge {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.06em;
-  padding: 2px 8px;
+  padding: 4px 10px;
   border-radius: 2px;
   width: fit-content;
 }

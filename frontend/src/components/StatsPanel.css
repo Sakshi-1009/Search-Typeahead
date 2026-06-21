@@ -1,0 +1,119 @@
+.stats-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-top: 16px;
+}
+
+.stats-panel__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.stats-panel__title {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.stats-panel__live {
+  font-size: 10px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  animation: stats-pulse 2s infinite ease-in-out;
+}
+
+@keyframes stats-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.stats-panel__error {
+  color: var(--warn);
+  font-size: 12px;
+  padding: 8px 0;
+}
+
+.stats-panel__grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stats-panel__section {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  padding-bottom: 12px;
+}
+
+.stats-panel__section:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.stats-panel__section-title {
+  font-size: 11px;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+.stats-panel__metric {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+
+.stats-panel__metric-label {
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.stats-panel__metric-value {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.stats-panel__metric-value--hit {
+  color: var(--accent);
+}
+
+.stats-panel__metric-value--reduction {
+  color: var(--accent-dim);
+}
+
+.stats-panel__submetric {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--ink-dim);
+}
+
+.stats-panel__row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.stats-panel__label {
+  color: var(--ink-dim);
+}
+
+.stats-panel__val {
+  color: var(--ink);
+}
+
+.stats-panel__val--warn {
+  color: var(--warn);
+}

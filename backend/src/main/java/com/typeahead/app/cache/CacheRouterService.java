@@ -36,7 +36,7 @@ public class CacheRouterService {
     @Value("${typeahead.cache.suggestion-ttl-seconds}")
     private long suggestionTtlSeconds;
 
-    public CacheRouterService(Map<String, RedisTemplate<String, String>> redisNodeTemplates,
+    public CacheRouterService(@org.springframework.beans.factory.annotation.Qualifier("redisNodeTemplates") Map<String, RedisTemplate<String, String>> redisNodeTemplates,
                                 ConsistentHashRing consistentHashRing) {
         this.nodeTemplates = redisNodeTemplates;
         this.ring = consistentHashRing;
