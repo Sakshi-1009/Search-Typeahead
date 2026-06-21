@@ -375,3 +375,9 @@ Shows the page state after submitting the search for `myspace.com`. Suggestions 
 
 ![Search Submitted](./images/search_submitted.png)
 
+#### 4. Live Website Demo Video (Testing Recording)
+The following animated recording demonstrates search query prefix suggestions, consistent hashing routing, and the live system metrics panel update upon search submission:
+
+![Website Demo Recording](./images/demo_recording.webp)
+
+
